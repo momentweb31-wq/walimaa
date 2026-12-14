@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walima Celebration — Muhammad Awais Yousaf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            zincblue: {
+              950: '#07111A',
+              900: '#0B1926',
+              800: '#102332',
+              700: '#162E42',
+              600: '#1E3A52',
+              500: '#2E506B',
+              300: '#5D7E99',
+              200: '#8BA6BC',
+            },
+            champagne: {
+              100: '#F8F1E1',
+              200: '#EFE0BE',
+              300: '#E5CE9A',
+              400: '#D8BE8B',
+              500: '#C5A367',
+              600: '#A68346',
+            },
+            ivory: '#F9F6EF',
+            silver: '#C8D1D9',
+          },
+          fontFamily: {
+            arabic: ['Amiri', 'serif'],
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="velvet-bg min-h-screen antialiased selection:bg-champagne-500/30 selection:text-ivory">
+
+  <!-- Floating Golden Particles -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Replaceable Background Music (drop your MP3 at audio/walima-music.mp3) -->
+  <audio id="bg-music" src="audio/walima-music.mp3" loop preload="none"></audio>
+
+  <!-- Floating Music & Replay Controls -->
+  <div id="floating-controls" class="fixed top-4 right-4 z-40 flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-700">
+    <button id="replay-intro-btn" type="button" title="Replay Opening Screen" aria-label="Replay Opening Screen"
+      class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-zincblue-900/85 backdrop-blur-md border border-champagne-400/35 text-champagne-200 hover:text-ivory hover:border-champagne-300 text-xs tracking-wider uppercase transition-all shadow-lg">
+      <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne-400"></i>
+      <span class="hidden sm:inline">Cover</span>
+    </button>
+    <button id="music-toggle-btn" type="button" aria-label="Toggle Background Music" aria-pressed="false"
+      class="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-zincblue-900/85 backdrop-blur-md border border-champagne-400/45 text-champagne-200 hover:text-ivory hover:border-champagne-300 text-xs tracking-wider uppercase transition-all shadow-lg">
+      <div class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <span id="music-status-label">Music Off</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       1. CINEMATIC FULL-SCREEN OPENING SCREEN
+  ========================================================== -->
+  <section id="opening-screen" aria-label="Walima Invitation Cover">
+    <!-- Curtain Split Panels -->
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+    <!-- Archway & Velvet Backdrop Image -->
+    <div class="absolute inset-0 z-[2] pointer-events-none">
+      <img src="images/arch-backdrop.jpg"
+           alt="Royal Zinc Blue and Champagne Gold Islamic Archway"
+           class="w-full h-full object-cover object-center opacity-55" />
+      <div class="absolute inset-0 bg-gradient-to-b from-zincblue-950/75 via-zincblue-900/55 to-zincblue-950/90"></div>
+      <div class="absolute inset-0 islamic-lattice-overlay opacity-60"></div>
+    </div>
+
+    <!-- Soft Glowing Golden Lights -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[360px] sm:w-[540px] h-[360px] sm:h-[540px] rounded-full bg-champagne-400/10 blur-[90px] lantern-glow z-[3] pointer-events-none"></div>
+
+    <!-- Ornamental Corner Borders (SVG) -->
+    <div class="absolute inset-4 sm:inset-8 border border-champagne-400/35 rounded-2xl pointer-events-none z-[4]">
+      <div class="absolute inset-2 border border-champagne-400/15 rounded-xl"></div>
+      <!-- Top Pearl & Gold Center Crest -->
+      <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-zincblue-950 px-4">
+        <span class="pearl-dot"></span>
+        <span class="w-8 h-px bg-champagne-400/60"></span>
+        <span class="w-2 h-2 rotate-45 border border-champagne-300 bg-champagne-400/40"></span>
+        <span class="w-8 h-px bg-champagne-400/60"></span>
+        <span class="pearl-dot"></span>
+      </div>
+    </div>
+
+    <!-- Opening Text & CTA -->
+    <div class="opening-content relative z-[10] max-w-2xl mx-auto px-6 py-10 text-center flex flex-col items-center">
+      <!-- Subtle Hanging Lantern SVG Accent -->
+      <svg class="w-8 h-12 mb-3 text-champagne-300 opacity-90 drop-shadow-[0_0_12px_rgba(216,190,139,0.5)]" viewBox="0 0 40 64" fill="none" aria-hidden="true">
+        <line x1="20" y1="0" x2="20" y2="14" stroke="currentColor" stroke-width="1.2" />
+        <path d="M13 18L20 12L27 18L25 22H15L13 18Z" stroke="currentColor" stroke-width="1.2" fill="rgba(216,190,139,0.15)" />
+        <path d="M11 22H29L31 38L20 48L9 38L11 22Z" stroke="currentColor" stroke-width="1.3" fill="rgba(216,190,139,0.18)" />
+        <circle cx="20" cy="34" r="4" fill="#F8F1E1" opacity="0.85" />
+        <path d="M20 48V56" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="20" cy="58" r="2" fill="currentColor" />
+      </svg>
+
+      <!-- Bismillah Arabic Calligraphy -->
+      <p class="font-arabic text-2xl sm:text-4xl text-champagne-200 tracking-wide mb-4 drop-shadow-[0_2px_12px_rgba(216,190,139,0.35)]" dir="rtl" lang="ar">
+        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+      </p>
+
+      <div class="flex items-center justify-center gap-3 mb-5 w-48">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-champagne-400/70"></span>
+        <span class="pearl-dot"></span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-champagne-400/70"></span>
+      </div>
+
+      <p class="font-display text-[11px] sm:text-xs tracking-[0.28em] text-silver uppercase mb-3">
+        WITH THE BLESSINGS OF ALLAH
+      </p>
+
+      <p class="font-serif italic text-lg sm:text-xl text-champagne-200/90 mb-3">
+        YOU ARE CORDIALLY INVITED TO
+      </p>
+
+      <h1 class="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-[0.14em] gold-gradient-text uppercase leading-tight mb-2">
+        THE WALIMA CELEBRATION
+      </h1>
+
+      <p class="font-display text-xs sm:text-sm tracking-[0.35em] text-champagne-300/90 uppercase my-2">
+        OF
+      </p>
+
+      <h2 class="font-display text-xl sm:text-3xl md:text-4xl font-medium tracking-[0.16em] text-ivory uppercase mb-8 drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]">
+        MUHAMMAD AWAIS YOUSAF
+      </h2>
+
+      <!-- Animated Open Invitation Button -->
+      <button id="open-invitation-btn" type="button"
+        class="btn-royal px-8 sm:px-10 py-3.5 sm:py-4 rounded-full font-display text-xs sm:text-sm tracking-[0.26em] uppercase flex items-center gap-3 cursor-pointer">
+        <span>OPEN INVITATION</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-champagne-300"></i>
+      </button>
+
+      <p class="mt-5 text-[11px] tracking-[0.18em] text-zincblue-200/80 uppercase">
+        Tap to enter the Royal Celebration
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. MAIN WALIMA INVITATION & EVENT EXPERIENCE
+  ========================================================== -->
+  <main id="main-invitation" class="relative z-20 pb-20">
+    <!-- Top Subtle Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-zincblue-950/75 backdrop-blur-md border-b border-champagne-400/20">
+      <nav class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <a href="#royal-card" class="font-display text-xs sm:text-sm tracking-[0.2em] gold-gradient-text uppercase">
+          M. Awais Yousaf
+        </a>
+        <div class="flex items-center gap-4 sm:gap-7 text-[11px] sm:text-xs tracking-[0.18em] uppercase text-silver pr-28 sm:pr-44">
+          <a href="#royal-card" class="hover:text-champagne-300 transition-colors">Invitation</a>
+          <a href="#event-details" class="hover:text-champagne-300 transition-colors">Ceremony</a>
+          <a href="#blessings-rsvp" class="hover:text-champagne-300 transition-colors">Blessings</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HERO / ROYAL INVITATION CARD SECTION -->
+    <section id="royal-card" class="relative pt-10 sm:pt-16 pb-14 px-4 sm:px-6">
+      <!-- Subtle Arch Backdrop -->
+      <div class="max-w-3xl mx-auto">
+        <div class="royal-arch-card rounded-t-[180px] sm:rounded-t-[260px] rounded-b-3xl px-6 sm:px-12 md:px-16 pt-12 sm:pt-16 pb-14 text-center overflow-hidden">
+          <!-- Subtle Lattice Inside Card -->
+          <div class="absolute inset-0 islamic-lattice-overlay opacity-30 pointer-events-none"></div>
+
+          <!-- Top Islamic Architectural Arch Accent SVG -->
+          <div class="relative z-10 flex flex-col items-center">
+            <!-- Bespoke Botanical Crest -->
+            <div class="w-40 h-40 sm:w-52 sm:h-52 rounded-full overflow-hidden border-2 border-champagne-400/50 shadow-[0_0_40px_rgba(216,190,139,0.2)] mb-7 bg-zincblue-900">
+              <img src="images/floral-crest.jpg"
+                   alt="Zinc Blue and Champagne Gold Floral Crest"
+                   class="w-full h-full object-cover scale-105" />
+            </div>
+
+            <!-- Bismillah -->
+            <p class="font-arabic text-2xl sm:text-3xl md:text-4xl text-champagne-200 mb-3 drop-shadow-[0_2px_10px_rgba(216,190,139,0.25)]" dir="rtl" lang="ar">
+              بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+            </p>
+
+            <p class="font-serif italic text-base sm:text-lg text-champagne-300 tracking-wide mb-6">
+              With the Blessings of Allah
+            </p>
+
+            <!-- Ornamental Separator -->
+            <div class="flex items-center justify-center gap-3 w-56 mb-7" aria-hidden="true">
+              <span class="h-px flex-1 bg-gradient-to-r from-transparent to-champagne-400/70"></span>
+              <span class="pearl-dot"></span>
+              <span class="w-2 h-2 rotate-45 border border-champagne-300"></span>
+              <span class="pearl-dot"></span>
+              <span class="h-px flex-1 bg-gradient-to-l from-transparent to-champagne-400/70"></span>
+            </div>
+
+            <!-- Hosts -->
+            <h2 class="font-display text-lg sm:text-2xl tracking-[0.14em] text-ivory uppercase mb-2">
+              Mr. Yousaf &amp; Mrs. Yousaf
+            </h2>
+
+            <p class="font-serif text-lg sm:text-xl text-silver/95 mb-3">
+              Request the Pleasure of Your Company
+            </p>
+
+            <p class="font-serif italic text-base sm:text-lg text-champagne-300/90 mb-3">
+              At the
+            </p>
+
+            <!-- Walima Celebration Title -->
+            <div class="my-2 px-4 py-2 border-y border-champagne-400/35 inline-block">
+              <h1 class="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-[0.16em] gold-gradient-text uppercase">
+                WALIMA CELEBRATION
+              </h1>
+            </div>
+
+            <p class="font-serif italic text-base sm:text-lg text-champagne-300/90 mt-4 mb-2">
+              In Honour of
+            </p>
+
+            <!-- Groom Name -->
+            <h3 class="font-display text-xl sm:text-3xl md:text-4xl font-semibold tracking-[0.14em] text-ivory uppercase mb-7">
+              MUHAMMAD AWAIS YOUSAF
+            </h3>
+
+            <!-- Ornamental Separator -->
+            <div class="flex items-center justify-center gap-2.5 w-44 mb-7" aria-hidden="true">
+              <span class="h-px flex-1 bg-gradient-to-r from-transparent to-champagne-400/60"></span>
+              <span class="pearl-dot"></span>
+              <span class="h-px flex-1 bg-gradient-to-l from-transparent to-champagne-400/60"></span>
+            </div>
+
+            <!-- Closing Message -->
+            <div class="font-serif text-lg sm:text-xl text-champagne-100/90 max-w-xl mx-auto leading-relaxed space-y-2.5">
+              <p>We would be delighted to have you join us for this special celebration.</p>
+              <p>Your gracious presence and blessings will make our occasion even more memorable.</p>
+              <p>We look forward to celebrating this beautiful day with you and your family.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. EVENT DETAILS SECTION (WALIMA CEREMONY ONLY)
+    ========================================================== -->
+    <section id="event-details" class="reveal-section py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="font-display text-xs tracking-[0.3em] text-champagne-400 uppercase mb-2">Save The Date</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-semibold tracking-[0.16em] gold-gradient-text uppercase">
+            WALIMA CEREMONY
+          </h2>
+          <div class="flex items-center justify-center gap-3 w-48 mx-auto mt-4">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-champagne-400/60"></span>
+            <span class="pearl-dot"></span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-champagne-400/60"></span>
+          </div>
+        </div>
+
+        <!-- 3-Column Event Detail Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          <!-- DATE -->
+          <div class="rounded-2xl bg-zincblue-800/75 backdrop-blur-sm border border-champagne-400/35 p-7 text-center shadow-xl hover:border-champagne-300/70 transition-all group">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-zincblue-900 border border-champagne-400/45 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <i data-lucide="calendar" class="w-5 h-5 text-champagne-300"></i>
+            </div>
+            <p class="font-display text-xs tracking-[0.25em] text-champagne-400 uppercase mb-2">DATE</p>
+            <p id="detail-date" class="font-serif text-xl sm:text-2xl text-ivory font-medium">
+              Sunday, 27 December 2026
+            </p>
+          </div>
+
+          <!-- TIME -->
+          <div class="rounded-2xl bg-zincblue-800/75 backdrop-blur-sm border border-champagne-400/35 p-7 text-center shadow-xl hover:border-champagne-300/70 transition-all group">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-zincblue-900 border border-champagne-400/45 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <i data-lucide="clock" class="w-5 h-5 text-champagne-300"></i>
+            </div>
+            <p class="font-display text-xs tracking-[0.25em] text-champagne-400 uppercase mb-2">TIME</p>
+            <p id="detail-time" class="font-serif text-xl sm:text-2xl text-ivory font-medium">
+              1:00 PM &ndash; 4:00 PM
+            </p>
+          </div>
+
+          <!-- VENUE -->
+          <div class="rounded-2xl bg-zincblue-800/75 backdrop-blur-sm border border-champagne-400/35 p-7 text-center shadow-xl hover:border-champagne-300/70 transition-all group">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-zincblue-900 border border-champagne-400/45 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <i data-lucide="map-pin" class="w-5 h-5 text-champagne-300"></i>
+            </div>
+            <p class="font-display text-xs tracking-[0.25em] text-champagne-400 uppercase mb-2">VENUE</p>
+            <p id="detail-venue" class="font-serif text-xl sm:text-2xl text-ivory font-medium">
+              Crystal Grand Marquee
+            </p>
+            <p id="detail-venue-address" class="font-sans text-xs text-silver/90 mt-2 leading-relaxed">
+              CM8C+H3P, Multan Road,<br />
+              Ala Abad Colony, Bahawalpur, 63100, Pakistan.
+            </p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Crystal+Grand+Marquee+Bahawalpur+63100+Pakistan"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 mt-3 text-[11px] font-display tracking-[0.16em] uppercase text-champagne-300 hover:text-ivory transition-colors">
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+              <span>View Map</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Subtle Countdown & Add-to-Calendar Bar -->
+        <div class="mt-8 rounded-2xl bg-zincblue-900/80 border border-champagne-400/25 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="text-center sm:text-left">
+            <p class="font-display text-[11px] tracking-[0.24em] text-champagne-300 uppercase mb-1">
+              Countdown to Walima
+            </p>
+            <div id="countdown-display" class="flex items-center justify-center sm:justify-start gap-4 sm:gap-6 mt-2">
+              <div>
+                <span id="cd-days" class="font-display text-2xl sm:text-3xl text-ivory">--</span>
+                <span class="block text-[10px] tracking-[0.2em] text-silver uppercase">Days</span>
+              </div>
+              <span class="text-champagne-400/60 text-xl">:</span>
+              <div>
+                <span id="cd-hours" class="font-display text-2xl sm:text-3xl text-ivory">--</span>
+                <span class="block text-[10px] tracking-[0.2em] text-silver uppercase">Hours</span>
+              </div>
+              <span class="text-champagne-400/60 text-xl">:</span>
+              <div>
+                <span id="cd-mins" class="font-display text-2xl sm:text-3xl text-ivory">--</span>
+                <span class="block text-[10px] tracking-[0.2em] text-silver uppercase">Mins</span>
+              </div>
+              <span class="text-champagne-400/60 text-xl">:</span>
+              <div>
+                <span id="cd-secs" class="font-display text-2xl sm:text-3xl text-ivory">--</span>
+                <span class="block text-[10px] tracking-[0.2em] text-silver uppercase">Secs</span>
+              </div>
+            </div>
+          </div>
+
+          <button id="download-ics-btn" type="button"
+            class="btn-royal px-6 py-3 rounded-full font-display text-xs tracking-[0.2em] uppercase flex items-center gap-2.5 cursor-pointer shrink-0">
+            <i data-lucide="calendar-plus" class="w-4 h-4 text-champagne-300"></i>
+            <span>Add to Calendar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. BLESSINGS & DUA / RSVP SECTION
+    ========================================================== -->
+    <section id="blessings-rsvp" class="reveal-section py-12 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto rounded-3xl bg-zincblue-800/65 backdrop-blur-sm border border-champagne-400/30 p-7 sm:p-10 text-center shadow-2xl">
+        <p class="font-arabic text-2xl sm:text-3xl text-champagne-200 mb-2" dir="rtl" lang="ar">
+          بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+        </p>
+        <p class="font-serif italic text-sm sm:text-base text-silver/90 mb-7">
+          "May Allah bless you both, shower His blessings upon you, and unite you in goodness."
+        </p>
+
+        <h3 class="font-display text-lg sm:text-xl tracking-[0.18em] gold-gradient-text uppercase mb-2">
+          Confirm Attendance &amp; Send Blessings
+        </h3>
+        <p class="text-xs sm:text-sm text-zincblue-200 mb-6">
+          Kindly share your response for the Walima Celebration of Muhammad Awais Yousaf.
+        </p>
+
+        <form id="rsvp-form" class="space-y-4 text-left">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-name" class="block text-[11px] font-display tracking-[0.18em] text-champagne-300 uppercase mb-1.5">
+                Guest / Family Name
+              </label>
+              <input id="guest-name" type="text" required placeholder="e.g., Mr. & Mrs. Ahmed"
+                class="w-full rounded-xl bg-zincblue-950/80 border border-champagne-400/30 px-4 py-2.5 text-sm text-ivory placeholder:text-zincblue-300/70 focus:outline-none focus:border-champagne-300" />
+            </div>
+            <div>
+              <label for="guest-count" class="block text-[11px] font-display tracking-[0.18em] text-champagne-300 uppercase mb-1.5">
+                Number of Guests
+              </label>
+              <select id="guest-count"
+                class="w-full rounded-xl bg-zincblue-950/80 border border-champagne-400/30 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne-300">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5+">5+ Family Members</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="guest-dua" class="block text-[11px] font-display tracking-[0.18em] text-champagne-300 uppercase mb-1.5">
+              Dua or Warm Wishes (Optional)
+            </label>
+            <textarea id="guest-dua" rows="2" placeholder="Write a prayer or message for Muhammad Awais Yousaf..."
+              class="w-full rounded-xl bg-zincblue-950/80 border border-champagne-400/30 px-4 py-2.5 text-sm text-ivory placeholder:text-zincblue-300/70 focus:outline-none focus:border-champagne-300"></textarea>
+          </div>
+
+          <div class="pt-2 text-center">
+            <button type="submit"
+              class="btn-royal px-8 py-3 rounded-full font-display text-xs tracking-[0.22em] uppercase inline-flex items-center gap-2 cursor-pointer">
+              <i data-lucide="heart" class="w-4 h-4 text-champagne-300"></i>
+              <span>Send Blessings &amp; RSVP</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Saved RSVPs / Blessings List (only appears once the user submits) -->
+        <div id="rsvp-confirmation" class="hidden mt-6 p-4 rounded-xl bg-zincblue-950/80 border border-champagne-400/40 text-center">
+          <p class="font-display text-xs tracking-[0.2em] text-champagne-300 uppercase mb-1">JazakAllah Khair</p>
+          <p id="rsvp-confirmation-text" class="font-serif text-base text-ivory"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-8 pb-6 text-center px-4">
+      <div class="flex items-center justify-center gap-3 w-48 mx-auto mb-4">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-champagne-400/50"></span>
+        <span class="pearl-dot"></span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-champagne-400/50"></span>
+      </div>
+      <p class="font-display text-xs tracking-[0.24em] text-champagne-300 uppercase">
+        Walima Celebration of Muhammad Awais Yousaf
+      </p>
+      <p class="font-serif italic text-sm text-zincblue-200 mt-1">
+        Hosted with Love by Mr. Yousaf &amp; Mrs. Yousaf
+      </p>
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+:root {
+      --zinc-deep: #07111A;
+      --zinc-royal: #0B1926;
+      --zinc-velvet: #102332;
+      --dusty-blue: #5D7E99;
+      --gold-light: #EFE0BE;
+      --gold-main: #D8BE8B;
+      --gold-deep: #A68346;
+      --ivory: #F9F6EF;
+      --silver: #C8D1D9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--zinc-deep);
+      color: var(--ivory);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Velvet & Subtle Islamic Geometric Lattice Texture */
+    .velvet-bg {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(30, 58, 82, 0.55) 0%, rgba(11, 25, 38, 0.92) 55%, rgba(7, 17, 26, 1) 100%);
+    }
+
+    .islamic-lattice-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D8BE8B' stroke-width='0.6' stroke-opacity='0.14'%3E%3Cpath d='M40 0L50 30L80 40L50 50L40 80L30 50L0 40L30 30Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M0 0L20 20M80 0L60 20M0 80L20 60M80 80L60 60'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Floating Particles Canvas */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Cinematic Opening Screen */
+    #opening-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s ease;
+    }
+
+    #opening-screen.is-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(180deg, #07111A 0%, #0E2235 50%, #07111A 100%);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+    }
+    .curtain-left { left: 0; border-right: 1px solid rgba(216, 190, 139, 0.25); }
+    .curtain-right { right: 0; border-left: 1px solid rgba(216, 190, 139, 0.25); }
+
+    #opening-screen.is-opening .curtain-left {
+      transform: translateX(-100%);
+    }
+    #opening-screen.is-opening .curtain-right {
+      transform: translateX(100%);
+    }
+    #opening-screen.is-opening .opening-content {
+      opacity: 0;
+      transform: scale(1.04) translateY(-12px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    /* Main Invitation Reveal */
+    #main-invitation {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    #main-invitation.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gold Shimmer Text */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F8F1E1 0%, #D8BE8B 40%, #B89758 70%, #EFE0BE 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Ornamental Royal Arch Card */
+    .royal-arch-card {
+      background: linear-gradient(165deg, rgba(16, 35, 50, 0.94) 0%, rgba(11, 25, 38, 0.97) 55%, rgba(7, 17, 26, 0.99) 100%);
+      border: 1px solid rgba(216, 190, 139, 0.38);
+      box-shadow:
+        0 30px 70px -15px rgba(0, 0, 0, 0.75),
+        inset 0 0 50px rgba(216, 190, 139, 0.06);
+      position: relative;
+    }
+
+    .royal-arch-card::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(216, 190, 139, 0.2);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Pearl Dots Accent */
+    .pearl-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E2E8EE 55%, #8BA6BC 100%);
+      box-shadow: 0 0 8px rgba(248, 241, 225, 0.45);
+      display: inline-block;
+    }
+
+    /* Animated Gold Border Glow on Button */
+    .btn-royal {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(216, 190, 139, 0.16) 0%, rgba(166, 131, 70, 0.24) 100%);
+      border: 1px solid rgba(216, 190, 139, 0.65);
+      color: #F8F1E1;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 24px rgba(216, 190, 139, 0.18);
+    }
+
+    .btn-royal::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(248, 241, 225, 0.28), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.75s ease;
+    }
+
+    .btn-royal:hover {
+      background: linear-gradient(135deg, rgba(216, 190, 139, 0.28) 0%, rgba(166, 131, 70, 0.38) 100%);
+      border-color: #EFE0BE;
+      box-shadow: 0 0 32px rgba(216, 190, 139, 0.38);
+      transform: translateY(-2px);
+    }
+
+    .btn-royal:hover::after {
+      left: 130%;
+    }
+
+    /* Soft Lantern Glow Pulse */
+    @keyframes lanternPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.06); }
+    }
+    .lantern-glow {
+      animation: lanternPulse 4.5s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-inview {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Music Equalizer Bars */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      background-color: #D8BE8B;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .music-playing .eq-bar:nth-child(1) { animation: eqBar 0.9s ease-in-out infinite; }
+    .music-playing .eq-bar:nth-child(2) { animation: eqBar 0.7s ease-in-out 0.2s infinite; }
+    .music-playing .eq-bar:nth-child(3) { animation: eqBar 1.1s ease-in-out 0.4s infinite; }
+    .music-playing .eq-bar:nth-child(4) { animation: eqBar 0.8s ease-in-out 0.1s infinite; }
